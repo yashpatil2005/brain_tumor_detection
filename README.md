@@ -8,15 +8,6 @@ A rigorous machine learning capstone project evaluating the effect of **patient-
 
 ---
 
-## 📄 Reports & Publication Artifacts
-
-| Document | Description | Format |
-|---|---|---|
-| **Capstone Project Report** | Full B.Tech Capstone Report covering methodology, architecture, implementation, and results | [View PDF](Brain_Tumor_Capstone_Project_Report_Final.pdf) |
-| **IEEE Research Paper** | Formatted IEEE conference-style paper on patient-disjoint evaluation & Grad-CAM localization | [View PDF](paper/IEEE_Brain_Tumor_Research_Paper.pdf) · [Markdown](paper/paper.md) · [LaTeX](paper/ieee_paper.tex) · [BibTeX](paper/references.bib) |
-
----
-
 ## 📌 Research Overview & Key Findings
 
 Many published studies on brain tumor MRI classification evaluate deep learning models using random slice-level splits. In such splits, different 2D MRI slices from the **same patient** appear in both the training and test sets (**193 of 233 patients shared** in the random split).
