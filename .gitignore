@@ -41,11 +41,10 @@ data/*.zip
 results/checkpoints/
 results_old/
 
-# Temporary / generated report drafts & large binary docs
+# Temporary / generated report drafts & large editable Word docs
 paper/TODO_FOR_ME.md
 paper/report_assets/
 *.docx
-*.pdf
 *.zip
 *.aux
 *.log
