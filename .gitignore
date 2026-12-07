@@ -1,0 +1,52 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Testing & caches
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Environment variables & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Dataset (download separately from Figshare; ~880 MB)
+data/raw/
+data/*.zip
+*.mat
+
+# Model weights & intermediate checkpoints (>1 GB; VGG-16 exceeds GitHub 100 MB limit)
+*.pth
+*.pt
+*.ckpt
+*.onnx
+results/checkpoints/
+results_old/
+
+# Temporary / generated report drafts & large binary docs
+paper/TODO_FOR_ME.md
+paper/report_assets/
+*.docx
+*.pdf
+*.zip
+*.aux
+*.log
+*.out

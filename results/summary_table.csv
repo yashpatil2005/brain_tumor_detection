@@ -1,0 +1,5 @@
+model,random_acc_mean,random_acc_std,patient_acc_mean,patient_acc_std,leakage_gap_pp,patient_macro_f1,pointing_game_hit_rate,binarized_iou
+densenet121,98.69,0.0,95.75,0.0,2.94,0.9439,0.1225,0.0616
+efficientnet_b0,98.37,0.0,95.1,0.0,3.27,0.9329,0.1634,0.061
+resnet50,97.88,0.0,94.61,0.0,3.27,0.9283,0.1307,0.0575
+vgg16,97.06,0.0,93.3,0.0,3.76,0.9137,0.085,0.031

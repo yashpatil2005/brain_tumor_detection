@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# config.yaml  —  single source of truth for all paths and hyperparameters
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Paths ─────────────────────────────────────────────────────────────────────
+paths:
+  data_dir: "data/raw"           # folder containing .mat files  (edit if needed)
+  results_dir: "results"
+  gradcam_dir: "results/gradcam"
+  checkpoint_dir: "results/checkpoints"
+  model_path: "results/model.pth"   # best model saved here
+  metrics_path: "results/metrics.json"
+
+# ── Dataset ───────────────────────────────────────────────────────────────────
+dataset:
+  num_classes: 3
+  class_names: ["meningioma", "glioma", "pituitary"]
+  image_size: 224                # resize target (H = W)
+  test_size: 0.20                # fraction of data held out for test
+
+# ── Model ─────────────────────────────────────────────────────────────────────
+model:
+  backbone: "efficientnet_b0"    # torchvision model name
+  pretrained: true
+  dropout: 0.30                  # dropout probability before classifier head
+
+# ── Training ──────────────────────────────────────────────────────────────────
+training:
+  epochs: 10
+  batch_size: 32
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  num_workers: 2                 # set to 0 on Windows if you get DataLoader errors
+  seeds: [42]                    # extend to [42, 7, 123] for 3-seed run (optional)
+
+# ── Smoke test (CPU, a few batches — for local sanity check) ──────────────────
+smoke_test:
+  enabled: false                 # overridden by --smoke CLI flag
+  max_batches: 2
+  epochs: 1
+
+# ── Grad-CAM / Localization ───────────────────────────────────────────────────
+gradcam:
+  n_examples: 30                 # number of overlays to save
+  localization_threshold_pct: 80 # percentile for binarizing heatmap (IoU metric)
+
+# ── Colab / Drive paths (used only in the notebook) ──────────────────────────
+colab:
+  drive_project_zip: "/content/drive/MyDrive/brain_tumor_capstone/project.zip"
+  drive_data_zip: "/content/drive/MyDrive/brain_tumor_capstone/BrainTumor.zip"
+  drive_checkpoint_dir: "/content/drive/MyDrive/brain_tumor_capstone/checkpoints"

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroScan — Brain Tumor MRI Diagnostics &amp; Explainability Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-wrapper">
+        <div class="logo-badge">🧠</div>
+        <div class="brand-info">
+          <div class="brand-title">
+            <span class="brand-name">NeuroScan</span>
+            <span class="brand-tag">v2.4</span>
+          </div>
+          <span class="brand-subtitle">Clinical Brain MRI Diagnostic Workstation</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" aria-label="Main Navigation">
+        <button class="tab-btn active" data-tab="analyze">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Diagnostics</span>
+        </button>
+        <button class="tab-btn" data-tab="pacs">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>PACS Studio</span>
+        </button>
+        <button class="tab-btn" data-tab="study">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          <span>Benchmark &amp; Audit</span>
+        </button>
+        <button class="tab-btn" data-tab="atlas">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+          <span>Clinical Atlas</span>
+        </button>
+      </nav>
+
+      <!-- Header Status & Theme Action -->
+      <div class="header-actions">
+        <div id="system-status" class="system-status-pill" title="Neural Inference Engine Status">
+          <span class="status-dot"></span>
+          <span id="status-text">Online • DenseNet-121</span>
+        </div>
+        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark/Light Mode" aria-label="Toggle theme">
+          <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ══════════════════════════════════════════════════════════════════════
+         TAB 1: MULTI-MODEL INFERENCE & DIAGNOSTICS
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section id="tab-analyze" class="tab-content active">
+      <div class="card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <h2>Patient MRI Diagnostic Workstation</h2>
+            <p class="subtitle">Upload or select a T1-contrast-enhanced cranial MRI slice to evaluate diagnostic consensus and generate saliency Grad-CAM heatmaps across deep convolutional backbones.</p>
+          </div>
+        </div>
+
+        <!-- Quick-Load Clinical Samples -->
+        <div class="samples-bar">
+          <div class="samples-header">
+            <span class="samples-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></svg>
+              Quick Test Cases (Figshare Dataset Verification Samples)
+            </span>
+            <span class="samples-hint">Click any case to test without file upload</span>
+          </div>
+
+          <div class="samples-grid">
+            <!-- Sample 1 -->
+            <button type="button" class="sample-chip" data-sample="pituitary" data-filename="sample_pituitary.png">
+              <img src="samples/sample_pituitary.png" alt="Pituitary Adenoma" class="sample-thumb" />
+              <div class="sample-details">
+                <div class="sample-title-row">
+                  <span class="sample-name">Case A: Pituitary Adenoma</span>
+                  <span class="badge badge-best">Coronal</span>
+                </div>
+                <span class="sample-desc">Sellar expansion with optic chiasm proximity</span>
+              </div>
+            </button>
+
+            <!-- Sample 2 -->
+            <button type="button" class="sample-chip" data-sample="meningioma" data-filename="sample_meningioma.png">
+              <img src="samples/sample_meningioma.png" alt="Meningioma" class="sample-thumb" />
+              <div class="sample-details">
+                <div class="sample-title-row">
+                  <span class="sample-name">Case B: Meningioma</span>
+                  <span class="badge badge-accent">Sagittal</span>
+                </div>
+                <span class="sample-desc">Extra-axial convexity with dural tail sign</span>
+              </div>
+            </button>
+
+            <!-- Sample 3 -->
+            <button type="button" class="sample-chip" data-sample="glioma" data-filename="sample_glioma.png">
+              <img src="samples/sample_glioma.png" alt="Glioma" class="sample-thumb" />
+              <div class="sample-details">
+                <div class="sample-title-row">
+                  <span class="sample-name">Case C: High-Grade Glioma</span>
+                  <span class="badge badge-warn">Axial</span>
+                </div>
+                <span class="sample-desc">Infiltrative intra-axial ring enhancement</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Model Architecture Selector Grid -->
+        <div class="models-selection-section">
+          <div class="selection-label-row">
+            <span class="section-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Neural Backbones for Ensemble Evaluation
+            </span>
+            <div class="quick-select-actions">
+              <button type="button" id="select-best-btn" class="text-action-btn active">Ensemble Top 2 (Recommended)</button>
+              <button type="button" id="select-all-btn" class="text-action-btn">All 4 Models</button>
+              <button type="button" id="select-densenet-btn" class="text-action-btn">DenseNet-121 Only</button>
+            </div>
+          </div>
+
+          <div class="model-checkbox-grid">
+            <!-- DenseNet-121 -->
+            <label class="model-check-card" for="m-densenet121">
+              <input type="checkbox" id="m-densenet121" class="model-cb" value="densenet121" checked />
+              <div class="card-content">
+                <div class="model-meta">
+                  <span class="model-name">DenseNet-121 <span class="model-params">7.0M</span></span>
+                  <span class="badge badge-best">Top Patient Acc (95.8%)</span>
+                </div>
+                <span class="model-desc">Dense connectivity • Macro F1: 0.9439 • Top generalization</span>
+              </div>
+            </label>
+
+            <!-- EfficientNet-B0 -->
+            <label class="model-check-card" for="m-efficientnet_b0">
+              <input type="checkbox" id="m-efficientnet_b0" class="model-cb" value="efficientnet_b0" checked />
+              <div class="card-content">
+                <div class="model-meta">
+                  <span class="model-name">EfficientNet-B0 <span class="model-params">4.0M</span></span>
+                  <span class="badge badge-accent">Best Localization (16.3%)</span>
+                </div>
+                <span class="model-desc">Compound scaling • Highest attention overlap in tumor masks</span>
+              </div>
+            </label>
+
+            <!-- ResNet-50 -->
+            <label class="model-check-card" for="m-resnet50">
+              <input type="checkbox" id="m-resnet50" class="model-cb" value="resnet50" />
+              <div class="card-content">
+                <div class="model-meta">
+                  <span class="model-name">ResNet-50 <span class="model-params">23.5M</span></span>
+                  <span class="badge badge-neutral">94.6% Patient Acc</span>
+                </div>
+                <span class="model-desc">Residual skip connections • Macro F1: 0.9283</span>
+              </div>
+            </label>
+
+            <!-- VGG-16 -->
+            <label class="model-check-card" for="m-vgg16">
+              <input type="checkbox" id="m-vgg16" class="model-cb" value="vgg16" />
+              <div class="card-content">
+                <div class="model-meta">
+                  <span class="model-name">VGG-16 <span class="model-params">134.3M</span></span>
+                  <span class="badge badge-warn">Leakage Gap: -3.8%</span>
+                </div>
+                <span class="model-desc">Audited baseline • High parameter count • Memory bias</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- High-Tech Drop Zone -->
+        <div id="drop-zone" class="drop-zone">
+          <div class="drop-icon-circle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+          </div>
+          <p class="drop-primary">Drag &amp; Drop Brain MRI Scan Here, or <label for="file-input" class="link">Browse Storage</label></p>
+          <p class="drop-secondary">Supports T1-CE axial, coronal, or sagittal PNG / JPEG slices (Max 10MB)</p>
+          <input type="file" id="file-input" accept="image/png,image/jpeg" hidden />
+        </div>
+
+        <!-- Active File Preview Card -->
+        <div id="preview-wrapper" class="hidden">
+          <div class="preview-card">
+            <div class="preview-left">
+              <img id="preview-img" alt="MRI Preview" />
+              <div class="preview-info">
+                <span id="preview-filename">patient_slice.png</span>
+                <span id="preview-specs" class="preview-specs">Ready for inference • 512×512 T1-CE</span>
+              </div>
+            </div>
+            <button type="button" id="clear-btn" class="btn-ghost">✕ Remove Scan</button>
+          </div>
+        </div>
+
+        <!-- Inference Action Button -->
+        <button type="button" id="analyze-btn" class="btn-primary" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Run Comparative Diagnostic Inference
+        </button>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading" class="loading hidden">
+        <div class="spinner-wrap">
+          <div class="spinner"></div>
+          <span class="spinner-pulse">🧠</span>
+        </div>
+        <p id="loading-text">Executing neural forward pass &amp; synthesizing Grad-CAM activations …</p>
+        <p class="loading-subtext">Computing backpropagation gradients across feature layers</p>
+      </div>
+
+      <!-- Multi-Model Results Comparison -->
+      <div id="results-comparison-container" class="hidden">
+        <!-- Overview Banner -->
+        <div class="comparison-summary-banner">
+          <div class="banner-title-col">
+            <span class="banner-kicker">Multi-Backbone Consensus Verdict</span>
+            <h3 id="consensus-title">Consensus: Pituitary Adenoma</h3>
+            <span id="consensus-subtitle" class="consensus-desc">100% agreement across evaluated models with 99.4% mean certainty.</span>
+          </div>
+
+          <div class="banner-actions">
+            <div id="models-tested-count" class="models-tested-badge">2 Models Evaluated</div>
+            <button type="button" id="open-report-btn" class="btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Export Report
+            </button>
+            <button type="button" id="goto-pacs-btn" class="btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              PACS Studio
+            </button>
+          </div>
+        </div>
+
+        <!-- Comparative Cards Grid -->
+        <div id="comparison-cards-grid" class="comparison-cards-grid">
+          <!-- Dynamically populated via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         TAB 2: PACS HEATMAP STUDIO & RADIOLOGIC TOOLS
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section id="tab-pacs" class="tab-content hidden">
+      <div class="card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <h2>PACS Heatmap Inspection Studio</h2>
+            <p class="subtitle">Fine-grained radiologic exploration with interactive split-wipe slider, window level/width controls, and continuous Grad-CAM alpha blending.</p>
+          </div>
+          <button type="button" id="reset-pacs-btn" class="btn-secondary">Reset Adjustments</button>
+        </div>
+
+        <div class="pacs-workspace">
+          <!-- Viewport Stage -->
+          <div class="pacs-viewport-card">
+            <div class="pacs-viewport-header">
+              <span id="pacs-active-slice" class="pacs-meta-tag">SLICE: T1-CE AXIAL</span>
+              <span id="pacs-zoom-tag" class="pacs-meta-tag">WINDOW: 100% | ALPHA: 60%</span>
+            </div>
+
+            <div id="pacs-stage" class="pacs-canvas-stage">
+              <img id="pacs-base-img" src="samples/sample_pituitary.png" alt="Base MRI" class="pacs-base-img" />
+              <img id="pacs-overlay-img" src="samples/sample_pituitary_gradcam.png" alt="Overlay" class="pacs-overlay-img" style="opacity: 0.6;" />
+
+              <!-- Interactive Split-Screen Wipe -->
+              <div id="split-divider" class="split-divider-line">
+                <div class="split-divider-handle">⇄</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PACS Controls Sidebar -->
+          <div class="pacs-controls-panel">
+            <div class="control-group">
+              <div class="control-label-row">
+                <span>Grad-CAM Overlay Blend (Alpha)</span>
+                <span id="alpha-val" class="preview-specs">60%</span>
+              </div>
+              <input type="range" id="pacs-alpha" class="control-slider" min="0" max="100" value="60" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <span>Window Width (Contrast)</span>
+                <span id="contrast-val" class="preview-specs">100%</span>
+              </div>
+              <input type="range" id="pacs-contrast" class="control-slider" min="50" max="200" value="100" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <span>Window Level (Brightness)</span>
+                <span id="bright-val" class="preview-specs">100%</span>
+              </div>
+              <input type="range" id="pacs-bright" class="control-slider" min="50" max="180" value="100" />
+            </div>
+
+            <div class="control-group">
+              <span class="control-label-row">Radiologic Checklist</span>
+              <label class="checklist-item">
+                <input type="checkbox" checked /> Sellar/Suprasellar Expansion Confirmed
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" checked /> Homogeneous Contrast Enhancement
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" /> Sphenoid Sinus Extension
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" /> Optic Chiasm Elevation
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         TAB 3: STUDY BENCHMARK & LEAKAGE AUDIT
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section id="tab-study" class="tab-content hidden">
+      <div class="card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <h2>Empirical Benchmark &amp; Leakage Audit</h2>
+            <p class="subtitle">Controlled evaluation of 3,064 Figshare MRI slices: Random Slice Split vs. Patient-Disjoint Protocol across 4 deep neural backbones.</p>
+          </div>
+        </div>
+
+        <!-- High Level Stat Highlights -->
+        <div class="stats-highlight-row">
+          <div class="stat-box">
+            <span class="stat-num">3,064</span>
+            <span class="stat-label">MRI Slices Evaluated</span>
+            <span class="stat-badge badge-accent">T1-CE Contrast</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">233</span>
+            <span class="stat-label">Patient Cohort</span>
+            <span class="stat-badge badge-neutral">Independent Volumes</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Patient Overlap</span>
+            <span class="stat-badge badge-best">Leakage-Free Verified</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">-3.76%</span>
+            <span class="stat-label">Max Leakage Drop</span>
+            <span class="stat-badge badge-warn">VGG-16 Cranial Bias</span>
+          </div>
+        </div>
+
+        <div id="metrics-loading" class="loading">
+          <div class="spinner-wrap"><div class="spinner"></div></div>
+          <p>Fetching empirical benchmark datasets …</p>
+        </div>
+        <div id="metrics-error" class="error-msg hidden"></div>
+
+        <div id="charts-wrapper" class="hidden">
+          <!-- Interactive Bar Chart -->
+          <div class="chart-container">
+            <canvas id="acc-f1-chart"></canvas>
+          </div>
+
+          <!-- Benchmark Table -->
+          <h3 style="font-family:var(--font-sans); margin-bottom:14px;">Multi-Model Empirical Comparison</h3>
+          <div class="table-responsive">
+            <table id="summary-table" class="data-table">
+              <thead>
+                <tr>
+                  <th>Architecture</th>
+                  <th>Random Split Acc</th>
+                  <th>Patient-Disjoint Acc</th>
+                  <th>Data Leakage Gap</th>
+                  <th>Patient Macro F1</th>
+                  <th>Pointing Game Hit</th>
+                  <th>Binarized IoU (p80)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <!-- Leakage Explainer Visual Card -->
+          <div class="leakage-explainer-card">
+            <h3 style="font-family:var(--font-sans); margin-bottom:8px;">Why Patient Splitting Matters in Clinical Machine Learning</h3>
+            <p class="subtitle">Medical imaging benchmarks that split at the slice level suffer from anatomical memorization:</p>
+            <div class="leakage-explainer-grid">
+              <div class="explainer-box bad">
+                <h4>❌ Slice-Level Random Split (Flawed)</h4>
+                <p>Adjacent 2D slices from the <strong>same patient</strong> are distributed across both training and test sets. High-capacity networks partially memorize patient-specific skull morphology and ventricular anatomy rather than isolating tumor pathophysiology, creating inflated test scores.</p>
+              </div>
+              <div class="explainer-box good">
+                <h4>✅ Patient-Disjoint Protocol (Leakage-Free)</h4>
+                <p>Enforces zero patient overlap via <code>GroupShuffleSplit</code>. The model is forced to generalize strictly to unfamiliar cranial morphologies, revealing true clinical deployment performance and unmasking a <strong>3.0% to 3.8% performance drop</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         TAB 4: CLINICAL ATLAS & PATHOLOGY REFERENCE
+         ══════════════════════════════════════════════════════════════════════ -->
+    <section id="tab-atlas" class="tab-content hidden">
+      <div class="card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <h2>Clinical Atlas &amp; Pathology Guide</h2>
+            <p class="subtitle">Radiologic hallmarks and diagnostic criteria for the three primary brain tumor categories evaluated in the Figshare benchmark.</p>
+          </div>
+        </div>
+
+        <div class="atlas-grid">
+          <!-- Pituitary -->
+          <div class="atlas-card">
+            <div class="atlas-card-header">
+              <span class="atlas-badge badge-best">Pituitary Adenoma</span>
+            </div>
+            <h3>Sellar &amp; Suprasellar Region</h3>
+            <p class="subtitle">Most common neuroendocrine intracranial tumor arising from adenohypophyseal cells within the sella turcica.</p>
+            <ul class="atlas-features-list">
+              <li><strong>MRI Appearance:</strong> Iso- to hypointense on T1-weighted images; prominent contrast enhancement.</li>
+              <li><strong>Key Sign:</strong> "Snowman" or figure-of-eight appearance due to waist indentation at diaphragmatic opening.</li>
+              <li><strong>Clinical Impact:</strong> Bitemporal hemianopsia from optic chiasm compression, endocrine hypersecretion.</li>
+              <li><strong>Model Recall:</strong> 96.0% under patient-disjoint protocol.</li>
+            </ul>
+          </div>
+
+          <!-- Meningioma -->
+          <div class="atlas-card">
+            <div class="atlas-card-header">
+              <span class="atlas-badge badge-accent">Meningioma</span>
+            </div>
+            <h3>Extra-Axial Dural Convexity</h3>
+            <p class="subtitle">Slow-growing primary central nervous system tumor originating from meningothelial arachnoid cap cells.</p>
+            <ul class="atlas-features-list">
+              <li><strong>MRI Appearance:</strong> Broad-based dural attachment with intense, homogeneous post-gadolinium enhancement.</li>
+              <li><strong>Key Sign:</strong> Classic "dural tail sign" extending along the adjacent calvarial dura.</li>
+              <li><strong>Clinical Impact:</strong> Mass effect on adjacent cerebral cortex, hyperostosis of overlying bone.</li>
+              <li><strong>Model Recall:</strong> 91.8% under patient-disjoint protocol.</li>
+            </ul>
+          </div>
+
+          <!-- Glioma -->
+          <div class="atlas-card">
+            <div class="atlas-card-header">
+              <span class="atlas-badge badge-warn">Glioma</span>
+            </div>
+            <h3>Intra-Axial Cerebral Parenchyma</h3>
+            <p class="subtitle">Heterogeneous neuroepithelial neoplasm arising from glial progenitor cells (astrocytic or oligodendroglial lineage).</p>
+            <ul class="atlas-features-list">
+              <li><strong>MRI Appearance:</strong> Irregular thick peripheral ring enhancement surrounding central non-enhancing necrosis.</li>
+              <li><strong>Key Sign:</strong> Extensive surrounding T2/FLAIR vasogenic edema out of proportion to mass size.</li>
+              <li><strong>Clinical Impact:</strong> Rapid neurological decline, mass effect with midline shift.</li>
+              <li><strong>Model Recall:</strong> 95.1% under patient-disjoint protocol.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       CLINICAL REPORT MODAL (PRINTABLE)
+       ══════════════════════════════════════════════════════════════════════ -->
+  <div id="report-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <button type="button" id="close-modal-btn" class="modal-close-btn">✕</button>
+
+      <div class="report-header">
+        <div>
+          <h2 class="report-title">NeuroScan Diagnostic Consultation</h2>
+          <span class="preview-specs">NEUROLOGY &amp; RADIOLOGY EXPERIMENTAL REPORT</span>
+        </div>
+        <button type="button" onclick="window.print()" class="btn-primary" style="width: auto; padding: 10px 20px;">
+          🖨️ Print / Save PDF
+        </button>
+      </div>
+
+      <div class="report-meta-grid">
+        <div><strong>Accession Case ID:</strong> <span id="rep-case-id">NS-2026-8841</span></div>
+        <div><strong>Date &amp; Timestamp:</strong> <span id="rep-timestamp">2026-11-17 09:48</span></div>
+        <div><strong>Imaging Sequence:</strong> T1-Weighted Spin Echo Contrast Enhanced (T1-CE)</div>
+        <div><strong>Algorithm Pipeline:</strong> Patient-Disjoint DenseNet-121 + Grad-CAM</div>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <h4 style="font-family:var(--font-sans); margin-bottom: 6px;">Consensus Radiologic Finding:</h4>
+        <p id="rep-consensus" style="font-size:1.1rem; color:var(--accent); font-weight:700;">Pituitary Adenoma (100% Agreement)</p>
+      </div>
+
+      <div class="report-visuals">
+        <div>
+          <span class="preview-specs">ORIGINAL MRI ACQUISITION</span>
+          <img id="rep-original-img" src="samples/sample_pituitary.png" alt="Original" />
+        </div>
+        <div>
+          <span class="preview-specs">GRAD-CAM ATTENTION MAP</span>
+          <img id="rep-gradcam-img" src="samples/sample_pituitary.png" alt="Grad-CAM" />
+        </div>
+      </div>
+
+      <div style="font-size:0.8rem; color:var(--text-dim); line-height: 1.5; border-top: 1px solid var(--surface-border); padding-top: 16px;">
+        <strong>Research &amp; Educational Disclaimer:</strong> Generated by NeuroScan research platform. This algorithm is an investigational decision-support prototype and is not FDA/CE cleared as a primary diagnostic device. Final diagnosis requires histological verification by a pathologist and clinical review by a board-certified radiologist.
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-disclaimer">
+        <span>Research prototype for educational and scientific evaluation. Evaluated on the Figshare brain tumor benchmark (3,064 slices, 233 patients). Not a medical device.</span>
+      </div>
+      <div>
+        <span class="preview-specs">Google Antigravity &bull; Capstone Project 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

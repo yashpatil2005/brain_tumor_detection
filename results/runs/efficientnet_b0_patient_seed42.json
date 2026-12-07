@@ -1,0 +1,109 @@
+{
+  "model": "efficientnet_b0",
+  "split_type": "patient",
+  "seed": 42,
+  "best_val_acc": 0.9475,
+  "test_accuracy": 0.951,
+  "test_macro_f1": 0.9329,
+  "roc_auc_ovr_macro": 0.992,
+  "per_class_recall": {
+    "meningioma": 0.9082,
+    "glioma": 0.9583,
+    "pituitary": 0.9602
+  },
+  "confusion_matrix": [
+    [
+      89,
+      9,
+      0
+    ],
+    [
+      12,
+      276,
+      0
+    ],
+    [
+      9,
+      0,
+      217
+    ]
+  ],
+  "n_train": 2090,
+  "n_val": 362,
+  "n_test": 612,
+  "n_pids_shared": 0,
+  "training_time_sec": 238.5,
+  "best_model_path": "results/model_efficientnet_b0_patient_seed42.pth",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5923576089052054,
+      "train_acc": 0.7850961538461538,
+      "val_loss": 0.3542356859913188,
+      "val_acc": 0.8591160220994475
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.23447306133233584,
+      "train_acc": 0.9149038461538461,
+      "val_loss": 0.18640541107759126,
+      "val_acc": 0.9281767955801105
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.15964428008748935,
+      "train_acc": 0.9379807692307692,
+      "val_loss": 0.22972638140437682,
+      "val_acc": 0.9226519337016574
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.09687876443450268,
+      "train_acc": 0.96875,
+      "val_loss": 0.1984371585766296,
+      "val_acc": 0.9337016574585635
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0746315227678189,
+      "train_acc": 0.9740384615384615,
+      "val_loss": 0.2280669488972413,
+      "val_acc": 0.925414364640884
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.04990541883386099,
+      "train_acc": 0.9841346153846153,
+      "val_loss": 0.1997258508351544,
+      "val_acc": 0.930939226519337
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.04192648822298417,
+      "train_acc": 0.9870192307692308,
+      "val_loss": 0.18056254821844933,
+      "val_acc": 0.9392265193370166
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.03707486740671671,
+      "train_acc": 0.9899038461538462,
+      "val_loss": 0.19585197307658253,
+      "val_acc": 0.9337016574585635
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.03446069394166653,
+      "train_acc": 0.989423076923077,
+      "val_loss": 0.14275428208262655,
+      "val_acc": 0.9475138121546961
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.03516374012598625,
+      "train_acc": 0.9903846153846154,
+      "val_loss": 0.23318799127675388,
+      "val_acc": 0.9226519337016574
+    }
+  ]
+}
